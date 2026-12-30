@@ -1,0 +1,67 @@
+# Makes the list that Donburi reads, on the `published` branch.
+name: Publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1" # each week everything is looked at again, to notice what is gone
+  workflow_dispatch:
+permissions: {}
+concurrency: publish
+jobs:
+  # Reads files from strangers, so it can change nothing.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo install --locked --git https://github.com/daylerees/donburi donburi
+      - name: Make the list
+        env:
+          ALL: ${{ github.event_name != 'push' && '--all' || '' }}
+        run: |
+          previous=""
+          if git fetch --quiet --depth=1 origin published; then
+            git worktree add --quiet --detach ../previous FETCH_HEAD
+            previous="--previous ../previous"
+          fi
+          # shellcheck disable=SC2086
+          donburi pantry build . ../list $previous $ALL > report.txt
+          sed 's/^/    /' report.txt >> "$GITHUB_STEP_SUMMARY"
+          mv ../list list
+      - uses: actions/upload-artifact@v4
+        with:
+          name: list
+          path: list
+          retention-days: 7
+  # Never reads what is in the files.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: list
+          path: list
+      - name: Put the list on its branch
+        run: |
+          mv list ../list
+          if git fetch --quiet --depth=1 origin published; then
+            git checkout --quiet -B published FETCH_HEAD
+          else
+            git checkout --quiet --orphan published
+          fi
+          git rm -r --quiet --force --ignore-unmatch .
+          cp -r ../list/. .
+          git add --all
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit --quiet -m "Update the list"
+          git push --quiet origin published
