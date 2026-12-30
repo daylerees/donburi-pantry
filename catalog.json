@@ -1,5 +1,181 @@
 {
   "format": 1,
-  "rices": [],
+  "rices": [
+    {
+      "id": "daylerees/donburi-matcha",
+      "name": "Donburi Matcha",
+      "version": "1.0.0",
+      "summary": "Soft green niri desktop for daylight, with a floating bar.",
+      "authors": [
+        "daylerees"
+      ],
+      "license": "MIT",
+      "tags": [
+        "light",
+        "green",
+        "calm"
+      ],
+      "compositor": "niri",
+      "programs": [
+        "fuzzel",
+        "kitty",
+        "mako",
+        "swaybg",
+        "waybar"
+      ],
+      "color-scheme": "light",
+      "palette": {
+        "accent": "#567a32",
+        "background": "#f2f4e6",
+        "surface": "#e0e7cb",
+        "text": "#29331f"
+      },
+      "repository": "https://github.com/daylerees/donburi-matcha",
+      "commit": "ad1d8953621e443fb904df198f026e16b832fb3e",
+      "picture": "pictures/daylerees/donburi-matcha.jpg",
+      "alt": "A pale green desktop with two terminals beside a bowl of whisked matcha",
+      "unavailable": false
+    },
+    {
+      "id": "daylerees/donburi-nori",
+      "name": "Donburi Nori",
+      "version": "1.0.0",
+      "summary": "Ink-dark Sway desktop with sharp corners, no gaps and a bar along the bottom.",
+      "authors": [
+        "daylerees"
+      ],
+      "license": "MIT",
+      "tags": [
+        "minimal",
+        "dark",
+        "flat"
+      ],
+      "compositor": "sway",
+      "programs": [
+        "fuzzel",
+        "kitty",
+        "mako",
+        "swaybg",
+        "waybar"
+      ],
+      "color-scheme": "dark",
+      "palette": {
+        "accent": "#d8bd8a",
+        "background": "#12161a",
+        "surface": "#1d2329",
+        "text": "#dcdfd9"
+      },
+      "repository": "https://github.com/daylerees/donburi-nori",
+      "commit": "63b76ce952a26b444e3a237c0cca4dbd4df1fab0",
+      "picture": "pictures/daylerees/donburi-nori.jpg",
+      "alt": "A near-black desktop with two terminals, falling sesame seeds and a thin bar along the bottom",
+      "unavailable": false
+    },
+    {
+      "id": "daylerees/donburi-sakura",
+      "name": "Donburi Sakura",
+      "version": "1.0.0",
+      "summary": "Pale pink Hyprland desktop with round corners and a bar in three pieces.",
+      "authors": [
+        "daylerees"
+      ],
+      "license": "MIT",
+      "tags": [
+        "light",
+        "pink",
+        "rounded"
+      ],
+      "compositor": "hyprland",
+      "programs": [
+        "fuzzel",
+        "kitty",
+        "mako",
+        "swaybg",
+        "waybar"
+      ],
+      "color-scheme": "light",
+      "palette": {
+        "accent": "#b8446a",
+        "background": "#fdf3f4",
+        "surface": "#f7dde2",
+        "text": "#432b34"
+      },
+      "repository": "https://github.com/daylerees/donburi-sakura",
+      "commit": "ce401b69ad8ae29dd9ffe99bb74847e75abfe0f0",
+      "picture": "pictures/daylerees/donburi-sakura.jpg",
+      "alt": "A pale pink desktop with two round-cornered terminals and cherry blossoms",
+      "unavailable": false
+    },
+    {
+      "id": "daylerees/donburi-ume",
+      "name": "Donburi Ume",
+      "version": "1.0.0",
+      "summary": "Plum-coloured Hyprland desktop with a slim bar down the left side.",
+      "authors": [
+        "daylerees"
+      ],
+      "license": "MIT",
+      "tags": [
+        "dark",
+        "purple",
+        "warm"
+      ],
+      "compositor": "hyprland",
+      "programs": [
+        "fuzzel",
+        "kitty",
+        "mako",
+        "swaybg",
+        "waybar"
+      ],
+      "color-scheme": "dark",
+      "palette": {
+        "accent": "#ea6f86",
+        "background": "#1d1420",
+        "surface": "#2d2032",
+        "text": "#f1e4e6"
+      },
+      "repository": "https://github.com/daylerees/donburi-ume",
+      "commit": "cd1db009009701cf4fcc2fc5a24252f9d11d541c",
+      "picture": "pictures/daylerees/donburi-ume.jpg",
+      "alt": "A dark plum desktop with two terminals, a pink plum setting behind hills and a bar down the left side",
+      "unavailable": false
+    },
+    {
+      "id": "daylerees/donburi-yuzu",
+      "name": "Donburi Yuzu",
+      "version": "1.0.0",
+      "summary": "Deep teal niri desktop with bright citrus accents.",
+      "authors": [
+        "daylerees"
+      ],
+      "license": "MIT",
+      "tags": [
+        "dark",
+        "yellow",
+        "fresh"
+      ],
+      "compositor": "niri",
+      "programs": [
+        "fuzzel",
+        "kitty",
+        "mako",
+        "swaybg",
+        "waybar"
+      ],
+      "color-scheme": "dark",
+      "palette": {
+        "accent": "#f3c73b",
+        "background": "#10201f",
+        "surface": "#1b302e",
+        "text": "#eef0dc"
+      },
+      "repository": "https://github.com/daylerees/donburi-yuzu",
+      "commit": "5de471c71f0dfd1170ac99038a46da777a17ec1e",
+      "picture": "pictures/daylerees/donburi-yuzu.jpg",
+      "alt": "A dark teal desktop with two terminals and large bright slices of yuzu",
+      "unavailable": false
+    }
+  ],
   "removed": []
 }
